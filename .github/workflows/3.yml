@@ -50,6 +50,8 @@ jobs:
           name: application
           path: dist/
       - run: npm test
+        env:
+          APP_DIR: dist
 
   deploy:
     needs: test
@@ -71,5 +73,3 @@ jobs:
           echo "- Environment : ${{ inputs.target }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL : ${{ vars.API_URL }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Commit : \`${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
-
-        
